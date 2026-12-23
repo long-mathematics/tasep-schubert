@@ -1,8 +1,10 @@
 # Schubert coefficients for the inhomogeneous TASEP
 
+**Hexagon 2612.06708** · Submitted December 23, 2026 by Christopher D. Long under CC BY 4.0. The [paper](paper/tasep.pdf) and [submitted source](paper/tasep.tex) are available here. The identifier records submission and does not imply moderator approval.
+
 On a ring, adjacent particles with labels $i<j$ swap at rate $x_i+u_{n+1-j}$. After dividing the normalized stationary weight by all its jump-rate factors, how many times does a given pair of Schubert polynomials occur?
 
-The [combined paper](paper/tasep.pdf) ([pdfLaTeX source](paper/tasep.tex)) gives a finite counting rule and a proof of [Defant's Conjecture 6.1](https://arxiv.org/abs/2612.35056). It also gives a grading. For instance, the two occurrences singled out in Section 6 of Defant's paper have different degrees.
+The combined paper gives a finite counting rule and a proof of [Defant's Conjecture 6.1](https://arxiv.org/abs/2612.35056). It also gives a grading. For instance, the two occurrences singled out in Section 6 of Defant's paper have different degrees.
 
 $$
 c^{13524}_{13452,13542}(q)=1+q.
@@ -49,4 +51,4 @@ The scripts print totals and fail on disagreement. Rebuild the combined paper wi
 
 ## Scope
 
-The counting rule gives a weighted formula for both alphabets as requested in [Kim and Williams, Problem 11.1](https://people.math.harvard.edu/~williams/papers/Evil.pdf). A local multiline-queue model, the double-Schubert expansion in Problem 11.3 and the one-alphabet classification in Defant's Question 6.2 remain separate problems. The proofs and programs here are research drafts.
+The counting rule gives a weighted formula for both alphabets as requested in [Kim and Williams, Problem 11.1](https://people.math.harvard.edu/~williams/papers/Evil.pdf). A local multiline-queue model, the double-Schubert expansion in Problem 11.3 and the one-alphabet classification in Defant's Question 6.2 remain separate problems. The programs are research implementations.
