@@ -1,0 +1,661 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black,
+ pdfauthor={Christopher D. Long},
+ pdftitle={A graded counting rule and exact Schubert multiplicities for the inhomogeneous TASEP on a ring}]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Sch}{\mathfrak S}
+\newcommand{\des}{\operatorname{des}}
+\newcommand{\inv}{\operatorname{Inv}}
+\newcommand{\DD}{\mathcal D}
+\title{A graded counting rule and exact Schubert multiplicities for the inhomogeneous TASEP on a ring}
+\author{Christopher D. Long}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Defant proved that the reduced stationary weights of the inhomogeneous multispecies TASEP on a ring are Schubert-positive in two alphabets. We give a finite counting rule for every coefficient. We complete the Vandermonde in his coefficient formula and recover its missing factors by a graded trace. Each graded coefficient counts pairs of Lam's odd source words with two permutation labels. We also prove Defant's multiplicity-free conjecture. For a cyclic representative beginning with $1$, the expansion is multiplicity-free exactly when the inverse permutation has at most one descent. Otherwise an explicit coefficient is $1+q+\cdots+q^t$ for a positive integer $t$ determined by the state. At $q=1$ every multiplicity from $2$ through $n-2$ occurs already among states with two inverse descents.
+\end{abstract}
+
+\section{Introduction}
+Place the particles $1,\ldots,n$ in clockwise order $w$ on a ring
+of $n\ge3$ sites. An adjacent pair $i,j$ in this order with $i<j$
+swaps at rate $x_i+u_{n+1-j}$. Lam and Williams~\cite{LW} conjectured
+Schubert positivity for a one-alphabet model. Cantini~\cite{C}
+introduced the two-parameter families and spectral variables.
+Kim and Williams~\cite[Theorem 1.11]{KW} found a product formula in
+a pattern-avoiding class and asked for a combinatorial formula in
+general \cite[Problem 11.1]{KW}.
+
+We follow Defant~\cite{D}. Write $\bar u_j=u_{n+1-j}$.
+Normalize the stationary weights $\psi_w$ by
+\[
+ \psi_{12\cdots n}=\prod_{1\le i<j\le n}(x_i+\bar u_j)^{j-i-1}.
+\]
+For $1\le s\le n-2$, let $C_s(w)$ consist of the labels greater than
+$s+1$ encountered going clockwise from $s+1$ to $s$. Set
+\[
+  \eta_w=\prod_{s=1}^{n-2}\prod_{j\in C_s(w)}
+                \prod_{i=1}^s(x_i+\bar u_j).
+\]
+ Defant proved
+that $\eta_w$ is the maximal product of jump rates in $\psi_w$ and
+that both $\psi_w$ and $\psi_w/\eta_w$ expand nonnegatively in products
+$\Sch_\sigma(x)\Sch_\tau(u)$ of ordinary Schubert polynomials.
+He gave an intersection-theoretic interpretation and asked for a
+combinatorial one. For example, why does the pair $(13452,13542)$
+occur twice for the reduced weight of $13524$?
+
+Our answer separates those two occurrences by degree. We restore the
+full Vandermonde in Defant's formula by introducing independent letters.
+A trace then identifies each new letter with an earlier move variable.
+It is essential to take this trace on homogeneous pieces. It yields
+a finite sum of products of two ordinary structure constants by
+Bergeron and Sottile's substitution theorem~\cite{BS}. For the counting
+rule we use Lam's recent odd source words~\cite{L}. Spink and Tewari
+give another nonnegative algorithm for ordinary multiplication~\cite{ST}.
+The trace reduction is independent of either algorithm.
+
+\subsection{The graded polynomial}
+Rotate $w\in S_n$, $n\ge3$, to begin with $1$. Starting from the identity,
+rotate the last $H_j$ entries one step to the right at step $j$, where
+$2\le H_1\le\cdots\le H_m\le n-1$ and each $h$ occurs at most $h-1$
+times. This is the unique encoding in \cite[Section 3.1]{D}, with
+$H_j=n-r_j$. Put
+\[
+ \lambda_j=\#\{i:i+H_i\le j\},\quad p_j=H_j+\lambda_j,\quad
+ f_j=p_j-j,\quad c_j=n-j+\lambda_j.
+\]
+Here $0\le\lambda_j<j$, $f_j\ge0$, and the sequence $c$ is weakly
+decreasing because the numbers $i+H_i$ strictly increase. Indeed $j-1-\lambda_j$
+counts the earlier indices $i$ with $j-i<H_i\le H_j$, so it is at most
+$H_j-1$. Put
+$B=\prod_{j=1}^m\prod_{k=1}^{c_j}(x_k+z_j)$. Define an operator on
+polynomials in the $z_j$ by
+\begin{equation}\label{K}
+ K_q(g)=\operatorname{CT}_z
+ \frac{g(z)\,\prod_j z_j^{-f_j}\prod_{i<j}(1-z_i/z_j)}
+ {\displaystyle\prod_j\prod_{k=1}^{H_j}(1-u_k/z_j)
+     \prod_j\prod_{i=1}^{\lambda_j}(1-qz_i/z_j)} .
+\end{equation}
+Expand each inverse factor as a geometric series. For $m=0$ use the
+identity operator. Define
+\[
+ F_w(q)=K_q(B)=\sum_{\sigma,\tau}c^w_{\sigma,\tau}(q)
+       \Sch_\sigma(x)\Sch_\tau(u).
+\]
+At $q=1$, cancelling precisely the factors with $i\le\lambda_j$
+recovers Defant's Proposition 3.1, since the remaining numerator has
+$j-1-\lambda_j$ linear factors in column $j$ before normalization.
+Thus $F_w(1)=\psi_w/\eta_w$ with his conventions. The parameter $q$
+grades an algebraic construction. No new stochastic rates are assumed.
+
+\begin{thm}\label{result}
+For every $w,\sigma,\tau$, $c^w_{\sigma,\tau}(q)\in\mathbb N[q]$.
+In each such polynomial, the coefficient of $q^b$ counts the tuples specified in Section~\ref{ruleSec}.
+Summing over $b$ gives the requested two-alphabet count.
+More generally, $K_q$ sends every Schubert-positive input in $z$ to a graded
+Schubert-positive output in $u$. For this assertion the two flags
+$H,\lambda$ may be arbitrary weakly increasing nonnegative integer
+sequences with $\lambda_j<j$ and $H_j+\lambda_j\ge j$.
+\end{thm}
+
+
+\subsection{Multiplicity}
+Write $\des(v)$ for the number of descents of a permutation $v$.
+The following theorem proves \cite[Conjecture 6.1]{D} and gives
+an explicit polynomial for a repeated coefficient.
+
+\begin{thm}\label{main}
+Take $w$ beginning with $1$. At $q=1$ the expansion of $F_w(q)$
+is multiplicity-free if and only if $\des(w^{-1})\le1$.
+When $\des(w^{-1})\ge2$, we have $m>a=H_1$. Set
+\[
+ h=H_{a+1},\qquad e=\max\{j:H_j=h\},\qquad t=\lambda_e .
+\]
+Then $t\ge1$, and the indices constructed in Section~\ref{witness}
+satisfy
+\[
+ c^w_{\sigma,\tau}(q)=1+q+\cdots+q^t .
+\]
+\end{thm}
+\begin{cor}\label{range}
+For each $n\ge4$, every integer from $2$ to $n-2$ occurs as a
+coefficient at $q=1$ for a state with exactly two inverse descents.
+\end{cor}
+\begin{proof}
+Use Theorem~\ref{main} with $n-3$ copies of $n-2$ followed by $s+1$ copies of $n-1$,
+where $1\le s\le n-3$. Then $t=s$ and the state is
+$1,(n-s+1),\ldots,n,3,2,4,\ldots,(n-s)$, omitting any empty interval.
+Its inverse descents are $2$ and $n-s$.
+
+\end{proof}
+
+\section{Schubert polynomials and the trace}
+We compose permutations from right to left and allow trailing fixed
+points. Write $\ell(\rho)$ for the size of
+$\inv(\rho)=\{(i,j):i<j,\ \rho_i>\rho_j\}$. The Lehmer code counts
+these pairs by first coordinate. Write $\partial_j$ for the divided
+difference $(1-s_j)/(z_j-z_{j+1})$, where $s_j$ exchanges adjacent
+variables. We use the conventions of Macdonald~\cite[Chapters IV and VI]{Mac}.
+In particular $\partial_j\Sch_\rho$ is $\Sch_{\rho s_j}$ for a descent
+at $j$ and zero otherwise. The polynomials indexed by permutations
+with last descent at most $m$ form an integral basis in the first
+$m$ variables \cite[(4.13)]{Mac}. Give the identity last descent zero.
+
+\begin{lem}\label{last}
+If $\rho$ is increasing after position $j$ and its $j$th code entry is $b$,
+then $\Sch_\rho$ has degree $b$ in $z_j$. Its leading coefficient in
+$z_j$ is the Schubert polynomial obtained by sorting positions $j,j+1,\ldots$
+of $\rho$ increasingly.
+\end{lem}
+\begin{proof}
+For $b=0$ this follows from the last descent bound on the variables.
+Otherwise the last descent is $j$. Put $s=\max\{i:\rho_i<\rho_j\}$
+and $v=\rho(j,s)$, with $(j,s)$ a transposition of positions.
+The last descent transition, a consequence of Monk's formula \cite[(4.15)--(4.16)]{Mac}, gives
+\begin{equation}\label{trans}
+ \Sch_\rho=z_j\Sch_v+
+ \sum_{\substack{i<j\\ \ell(v(i,j))=\ell(v)+1}}\Sch_{v(i,j)} .
+\end{equation}
+The tail beyond $j$ remains increasing in each term. The $j$th code
+entry of $v$ is $b-1$ and the other terms have $j$th entry at most
+$b-1$. Induction proves the claim since sorting from $j$ gives the
+same result for $v$ and $\rho$.
+\end{proof}
+
+\subsection{Restoring a full Vandermonde}
+Take the more general sequences in Theorem~\ref{result} and assume $m>0$.
+Write $r=\lambda_m$, $P=p_m$. Form a word $Y$ of length $P$ by
+appending, at step $j$, the as yet unused variables up to $u_{H_j}$,
+then those up to $v_{\lambda_j}$, in increasing order within each
+alphabet. Its first $p_j$ letters form the set
+$U_j\cup V_j=\{u_1,\ldots,u_{H_j}\}\cup\{v_1,\ldots,v_{\lambda_j}\}$.
+Write $\mathcal A(g)$ for the expression in \eqref{K} with each
+$qz_i$ in the denominator replaced by the independent $v_i$.
+
+\begin{lem}\label{open}
+Start with $g(y_1,\ldots,y_m)$ in $P$ variables. For $j=m,m-1,\ldots,1$
+apply, in order, the divided differences
+$\partial_j,\ldots,\partial_{p_j-1}$, where
+$\partial_i=(1-s_i)/(y_i-y_{i+1})$. Evaluate the result on $Y$.
+This gives $\mathcal A(g)$.
+\end{lem}
+\begin{proof}
+Rewrite the constant term as extraction of $\prod_j z_j^{-1}$ at
+infinity with numerator $g(z)\prod_{i<j}(z_j-z_i)$ and denominator
+$\prod_j\prod_{s\le p_j}(z_j-y_s)$. This uses
+$f_j=p_j-j$. Take distinct indeterminates $y_s$. Partial fractions
+in increasing order of $j$ choose an unused letter from the first
+$p_j$ slots. Each earlier choice cancels its matching factor in every
+later denominator. The weight for choosing $a$ from the current set
+$A$ is $\prod_{b\in A\setminus\{a\}}(a-b)^{-1}$.
+
+Compute this sum backwards. The slots before $j$ hold the earlier
+choices, and slots $j$ through $p_j$ are the current set. For a
+polynomial $G$ symmetric in slots $j+1,\ldots,p_j$, the indicated
+divided differences give precisely this weighted sum with each
+possible letter brought to slot $j$. Indeed, write $G$ as a polynomial
+in $y_j$ over the symmetric functions of the whole block, using
+$e_d(A\setminus y_j)=e_d(A)-y_j e_{d-1}(A\setminus y_j)$.
+Ordinary univariate interpolation proves the assertion term by term.
+The result is symmetric in the entire block, so the symmetry needed
+at the preceding step follows from $p_{j-1}\le p_j$. The base case
+holds because $g$ uses no slot after $m$. This proves the identity.
+\end{proof}
+
+\noindent
+On an ordinary Schubert polynomial $\Sch_\nu$ the operators before
+evaluation either give zero or a single $\Sch_\gamma$. Denote this
+partial map by $D(\nu)=\gamma$. Move the entry at position $j$ to
+$p_j$ in the given decreasing order of $j$, aborting unless every swap
+removes an inversion. In particular $D$ is injective on its domain.
+The resulting index has last descent at most $P$. As usual, the identity
+has last descent zero.
+
+
+\subsection{Closing the trace}
+Let $E_b$ be the homogeneous degree $b$ part of
+$\mathbb Z[v_1,\ldots,v_r]$. Define a map on this finite free module
+with coefficients in $\mathbb Z[u]$ by
+\[
+ T_{g,b}(a)=\operatorname{pr}_{\deg_v=b}
+       \mathcal A\big(g(z)\,a(z_1,\ldots,z_r)\big).
+\]
+For $r=0$ use $E_0=\mathbb Z$ and $E_b=0$ for $b>0$.
+
+\begin{lem}\label{trace}
+For every polynomial $g$,
+\[
+ K_q(g)=\sum_{b\ge0}q^b\operatorname{tr}(T_{g,b}).
+\]
+For $g=\Sch_\rho(z_1,\ldots,z_m)$, with last descent at most $m$,
+the trace vanishes for
+\[
+ b>M(\rho):=\sum_{j=1}^m d_j\big(\operatorname{code}_j(\rho)-f_j\big),
+ \qquad d_j=\begin{cases}0&\lambda_j=0,\\
+                    1+d_{\lambda_j}&\lambda_j>0.\end{cases}
+\]
+\end{lem}
+\begin{proof}
+In the monomial basis the trace sums
+$[v^\alpha]\mathcal A(gz^\alpha)$ over $|\alpha|=b$.
+Multiplication by $q^{|\alpha|}$ and summation replace $v_i$ by $qz_i$
+\emph{inside the constant term}. This is a formal identity in $q$,
+valid one coefficient at a time.
+
+For finiteness, take a monomial $z^a$ in $g$. A power of $z_i/z_j$
+transfers one unit per exponent from $j$ to $i<j$. The $u$ factors
+remove units. Constant term balance starts at $a$ and ends at $f$.
+The sequence $d$ is nonnegative and weakly increasing by induction.
+Every transfer contributing $q$ lowers the weighted sum of units by
+at least one. Other transfers and removals cannot increase it. Thus
+$b\le d\cdot(a-f)$. Weighting instead by $j$ bounds the total number
+of transfers and removals, so only finitely many terms enter.
+
+For completeness, every monomial of $\Sch_\rho$ has weighted degree
+at most $d\cdot\operatorname{code}(\rho)$. In the transition \eqref{trans}
+at position $s$, first swap with the last smaller entry to form $v$.
+Its code loses one at $s$ and is otherwise unchanged. The term
+$z_s\Sch_v$ restores that unit. Other terms are $\Sch_{v(i,s)}$
+for covers $i<s$. Such a cover increases only the code at $i$ by
+$1+k$ and decreases that at $s$ by $k$, where $k$ counts values
+strictly between $v_i,v_s$ to the right of $s$. No intermediate
+position has such a value. Relative to $\rho$ this moves $1+k$ units
+left. Induct on length and, at equal length, on the sum of position
+times code entry, which strictly decreases. Extend $d$ constantly
+past $m$ if necessary.
+\end{proof}
+\noindent
+The bound concerns each whole trace. Its use to truncate a nonnegative
+count is justified by the Schubert basis computation below.
+
+
+\section{The counting rule}\label{ruleSec}
+If $m=0$ there is one empty object for $\sigma=\tau=\mathrm{id}$
+and no others. Assume henceforth that $m>0$. Let $a_{ij}^k$ denote ordinary Schubert structure constants.
+Take $C$ with code $(c_1,\ldots,c_m,0,\ldots)$, and compose
+permutations from right to left. For $\sigma$ put
+$\rho=\sigma C$. Return zero unless
+\[
+ \ell(C)=\ell(\rho)+\ell(\sigma),\qquad
+ \ell(\tau)=\ell(\rho)-\sum_j f_j,\qquad
+ \operatorname{lastdes}(\tau)\le H_m .
+\]
+
+For $m>0$, perform the following finite construction.
+
+\begin{enumerate}
+\item Choose $0\le b\le M(\rho)$ and a permutation $\beta$ of length
+$b$ with last descent at most $r$. Choose $\nu$ of length
+$\ell(\rho)+b$ with last descent at most $m$ for which $D(\nu)=\gamma$
+exists. These choices are finite by enumerating weak compositions
+as Lehmer codes.
+\item Color $Y$ by its alphabets. Append one $u$, then $s$ copies of
+$u$ and $s$ copies of $v$, where $s=1+\ell(\gamma)$. Let $A,B'$ be
+the resulting color counts. Form $\pi$ by filling the $u$ positions
+with $1,\ldots,A$ and the $v$ positions with $A+1,\ldots,A+B'$, each
+in order. In $\tau\times\beta$ use blocks of sizes $A,B'$ with fixed
+points appended. If either index fails to fit, skip this choice.
+\item Choose one Lam odd source word for each of the two triples
+\[
+ (\rho,\beta,\nu),\qquad
+ (\pi,\gamma,(\tau\times\beta)\pi).
+\]
+Count each tuple $(\beta,\nu,\text{word}_1,\text{word}_2)$ once with
+weight $q^b$. Equivalently one may record $\gamma$ in place of $\nu$.
+\end{enumerate}
+
+\noindent
+Here is the finite word test from \cite[Theorem 1.3]{L}. For a triple
+$(i,j,k)$ use two tagged inversion sets of $i,j$ and the inversion
+set of $k$. A placement bijects the tagged union to the latter,
+sending $(a,b)$ to $(c,d)$ only if $c\le a<b\le d$. Record image
+first coordinates by source row, sorting within each row, processing
+the two tags in order. Record image second coordinates by source
+column in the same manner. These are the source and target words.
+Tabulate the parity of placement counts for each word pair. A source
+word qualifies precisely when its row lies outside the binary span of
+lexicographically earlier rows. This is equivalent to Lam's separating
+subset test by elementary linear duality. Each qualifying row contributes once regardless of the number of separating subsets. The parity test is global and
+can be expensive.
+
+\medskip\noindent
+The formula for the resulting generating function is
+\begin{equation}\label{rule}
+ \boxed{\displaystyle c^w_{\sigma,\tau}(q)=
+  \sum_{b,\beta,\nu}q^b a_{\rho,\beta}^\nu\,
+       a_{\pi,\gamma}^{(\tau\times\beta)\pi}.}
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{result}]
+The diagram of $C$ is a partition. Transposing it in the dominant
+double Schubert formula \cite[(6.14)]{Mac} gives $B=\Sch_{C^{-1}}(x;-z)$.
+The length-additive splitting \cite[(6.3)]{Mac}
+gives $[\Sch_\sigma(x)]B=\Sch_{\rho}(z)$ precisely under the first
+length test, and zero otherwise. Indeed $C^{-1}=\rho^{-1}\sigma$.
+The length test is equivalent to inversion containment
+$\operatorname{Inv}(\rho)\subseteq\operatorname{Inv}(C)$ by counting
+pairs on which the two permutations disagree. In particular the last
+descent of $\rho$ is at most $m$. The other tests follow from
+homogeneity in \eqref{K} and the variables present. In particular,
+under the first test
+\begin{equation}\label{split}
+ [\Sch_\sigma(x)]F_w(q)=K_q(\Sch_\rho).
+\end{equation}
+
+Compute the trace in Lemma~\ref{trace} in the basis $\Sch_\beta$ of
+$E_b$. This basis consists of indices with length $b$ and last descent
+at most $r$, by triangularity in the Lehmer codes. First multiply
+$\Sch_\rho\Sch_\beta$ in $z$ to get coefficients $a_{\rho,\beta}^\nu$.
+All indices have last descent at most $m$. Apply Lemma~\ref{open}.
+On a surviving index the resulting polynomial is $\Sch_\gamma(Y)$.
+By Bergeron and Sottile~\cite[Theorem 4.6.1]{BS},
+\[
+ [\Sch_\tau(u)\Sch_\beta(v)]\Sch_\gamma(Y)
+      =a_{\pi,\gamma}^{(\tau\times\beta)\pi}.
+\]
+Explicitly take their prefix length $P+1$, strictly beyond the last
+descent, and padding parameter $s>\ell(\gamma)$, with the first $s$
+padding positions assigned to $u$. The extra prefix letter is unused.
+The diagonal condition requires the \emph{same} $\beta$ on both sides.
+Thus the trace gives \eqref{rule}. Both constants are nonnegative and
+Lam's theorem counts them as stated. This proves degreewise positivity
+even for the general operator, starting directly with any $\Sch_\rho$.
+
+\end{proof}
+
+
+\subsection{Examples}
+For $w=13524$ and $(\sigma,\tau)=(13452,13542)$, the move heights
+are $(2,3,4,4)$ and the word is $u_1u_2u_3u_4v_1$. Here
+$\rho=256413$, and the count of \cite[Section 6]{D} refines to $1+q$.
+The table gives both objects. To keep words compact, coordinates
+in the two word columns start at zero here.
+\[
+\begin{array}{ccccc}\toprule
+ b&\beta&\gamma&\text{first word}&\text{second word}\\\midrule
+ 0 & \mathrm{id}&125463&011122233&1444442234\\
+ 1 & 21&135462&0111222330&444444412234\\\bottomrule
+\end{array}
+\]
+For another example, $w=15432$ has word
+$u_1u_2u_3v_1u_4v_2v_3$ and
+$c^{15432}_{2753146,\mathrm{id}}(q)=q+q^2$.
+This case requires more than a single block of appended letters.
+
+
+\section{Exact multiplicities}\label{witness}
+We first locate the first nontrivial return of an earlier letter.
+If $m=0$ the conclusion is immediate. Otherwise let $a=H_1$.
+In a move of height $H$, the last entry $p$ crosses $p-1$ because
+$p>n-H+1$ by the bound on repetitions. Indeed the suffix of length $H$ starts with $n-H+1$ before its first rotation, and this entry cannot reach the end before the last allowed rotation. If $p<n$ it also crosses $p+1$.
+Thus the inverse descent count increases by one precisely when $p=n$.
+More precisely, the move creates the inverse descent $p-1$ and, when $p<n$, removes the inverse descent $p$. The first move takes $n$ to position $n-a+1$. Every later rotation
+involving this position or one to its right has height at least $a$.
+Consequently the second move of $n$ occurs at step $a+1$, if reached.
+This proves the criterion $m>a$ for two or more inverse descents.
+
+For $m\le a$ we have $\lambda_j=0$ throughout. There are no $v$ letters,
+so the divided differences in Lemma~\ref{open} send the single
+Schubert polynomial in \eqref{split} to zero or to a single Schubert
+polynomial. This also follows at $q=1$ from \cite[Theorem 1.11]{KW}
+as observed in \cite[Section 6]{D}.
+
+\subsection{Constructing the first index}
+Assume $m>a$ and take $h,e,t$ from Theorem~\ref{main}. Put
+\[
+ k=t+H_t,\qquad L=h+t .
+\]
+We have $h>a$ by the bound on repetitions, $\lambda_{a+1}=1$,
+and $e\le a+h-1<(a+1)+H_{a+1}$. Thus $1\le t\le a$.
+Moreover $a+1\le k\le e$, $H_t<h$ (otherwise the block of $h$'s
+from $t$ to $k$ is too long), and $\lambda_k=t$.
+The steps $a+1,\ldots,k$ all have height $h$.
+
+Write $M_{p\to q}$ for removing the entry at position $p$ and
+reinserting it at position $q$, shifting intervening entries. Append
+fixed points to permutations as needed. Begin with
+\begin{equation}\label{start}
+ V=(\underbrace{h,h-1,\ldots,h-a+1}_{a},\
+        1,\ldots,h-a,\ h+2,\ldots,L+1,\ h+1).
+\end{equation}
+For $j=a+1,\ldots,m$ in increasing order, perform
+$M_{H_j+\lambda_j\to j}$. Call the result $\rho$ and take
+$\sigma=\rho C^{-1}$.
+
+\begin{lem}\label{valid}
+This $\rho$ satisfies $\inv(\rho)\subseteq\inv(C)$. After all
+steps $j>k$ have been integrated out in \eqref{split}, the permutation
+index of the integrand is exactly the one constructed by stopping at $k$.
+\end{lem}
+\begin{proof}
+For $a<j\le k$ the selected positions have the following description.
+When $\lambda_j$ increases to $s$, the chosen value is $h+s+1$, a new
+maximum. At a step without an increase, the chosen value is the largest
+unused member of $1,\ldots,h-a$. Indeed, the list after the already
+chosen positions consists of the remaining small values in order, then
+the as yet unchosen values in $h+2,\ldots,L+1$, then $h+1$ and the
+fixed tail. The first $h+\lambda_j$ slots include exactly the chosen
+entries, the available small values and, at an increase, the next
+large value. There is enough room since $k-t=H_t<h$.
+At step $k$ the tail after $k$ is therefore increasing.
+
+For $j>k$ the tail stays increasing, so the selected entry has code
+$H_j+\lambda_j-j=f_j$. The assertion about integration follows
+successively from Lemma~\ref{last}. At the last remaining
+position $j$ the Schubert degree there is $f_j$, and all other
+factors involving $z_j$ after $z_j^{-f_j}$ have only nonpositive
+powers with constant coefficient one. Only the leading coefficient
+survives, undoing the insertion at $j$. This argument concerns
+$K_q(\Sch_\rho)$ and uses no assumption about inversion containment. At any new increase of $\lambda$
+after $k$ the selected position is strictly beyond all earlier selection
+positions and beyond $L+1$, since such a step has $H_j>h$.
+It supplies a new maximum. All chosen values are at most
+$n+\lambda_m$, and the tail after $m$ is increasing.
+
+Finally the code of $C$ selects the $(n-j+1+\lambda_j)$th unused
+number at step $j$. At $j=1$ and each increase of $\lambda$ this
+is $n+\lambda_j$, a new maximum. Otherwise it is a new minimum among
+selected entries, namely $c_j+1$. This follows by induction since the
+selected set is an interval. The remaining tail begins with
+$1,\ldots,c_m$, followed by integers greater than $n+\lambda_m$.
+Thus the only restrictions on inversions inside the prefix are the
+new maxima, and every prefix position in $C$ inverts the first
+$c_m$ tail positions. Since $m+c_m=n+\lambda_m$, the increasing tail
+of $\rho$ has all positions beyond $m+c_m$ fixed.
+These facts give the desired inclusion.
+\end{proof}
+
+
+\subsection{The repeated letters}
+In variables $y$, write $\DD_{j,p}$ for applying, in order, $\partial_j,\partial_{j+1},\ldots,\partial_{p-1}$.
+On Schubert indices this moves the entry at $j$ to $p$
+if each swap removes an inversion, and gives zero otherwise. Define
+$\mathcal P$ by applying $\DD_{j,H_j}$ for $j=a,a-1,\ldots,1$ in that order.
+
+\begin{lem}\label{copy}
+With the index $\sigma$ just constructed,
+\begin{equation}\label{copyeq}
+ [\Sch_\sigma(x)]F_w(q) =
+ \mathcal P\big(\Sch_V(y_1,\ldots,y_h,qy_1,\ldots,qy_t)\big)
+ \big|_{y=u}.
+\end{equation}
+The substitution of the last $t$ arguments precedes $\mathcal P$.
+\end{lem}
+\begin{proof}
+Use Lemma~\ref{valid} to stop at $k$ and denote the resulting
+index by $\rho'$. Apply the trace lemma to this shortened problem.
+Now $r=t\le a$, $P=h+t$, and $Y=(u_1,\ldots,u_h,v_1,\ldots,v_t)$,
+since all the returns begin at step $a+1$ of height $h$. For each
+$\alpha\in\mathbb N^t$, compute $\mathcal A(z^\alpha\Sch_{\rho'})$
+as in Lemma~\ref{open}. The operators with $j=k,\ldots,a+1$
+leave $y^\alpha$ untouched and undo the insertions in the index,
+as each selected entry was larger than every entry it crossed.
+Thus the result before the prefix operators is
+\[
+ y^\alpha\Sch_V(y_1,\ldots,y_h,v_1,\ldots,v_t).
+\]
+The prefix operators act only in the first $h$ slots. Consequently
+the monomial trace is
+\[
+ \left.\mathcal P\left(
+ \sum_{\alpha\in\mathbb N^t}q^{|\alpha|} y^\alpha
+ [v^\alpha]\Sch_V(y_1,\ldots,y_h,v_1,\ldots,v_t)
+ \right)\right|_{y=u}.
+\]
+The finite sum inside the parentheses makes precisely the substitution
+in \eqref{copyeq}.
+\end{proof}
+\subsection{Counting the contributions}
+Let $B_0$ be the permutation formed from the first $h$ entries of $V$
+by appending $h+1$. For $0\le l\le t$ form $B_l$ by adding one to the
+first $l$ entries of $B_0$ and subtracting $l$ from its last entry.
+For $l\ge1$, $B_l$ is obtained from $B_{l-1}$ by interchanging
+positions $l,h+1$, whose values are consecutive and increasing.
+Define $\tau$ by starting from $B_t$ and applying $M_{j\to H_j}$ for
+$j=a,a-1,\ldots,1$.
+
+\begin{lem}\label{count}
+The coefficient of $\Sch_{B_t}$ in
+$\Sch_V(y_1,\ldots,y_h,qy_1,\ldots,qy_t)$ is $1+q+\cdots+q^t$.
+\end{lem}
+\begin{proof}
+First use independent final variables $v_1,\ldots,v_t$.
+Apply \eqref{trans} at positions $r=L,L-1,\ldots,h+1$.
+At each stage the entry at $r$ is $r+1$, the entry at $r+1$ is a
+value $b\le h+1$, and later positions are fixed. The transition fixes
+$r+1$ and puts $b$ in position $r$. It then either records the factor
+$v_{r-h}$ or exchanges $b$ with a smaller value at $i\le h$ by a
+Bruhat cover. The new value at position $r$ is passed to the next
+stage. Indeed, the intervening positions $h+1,\ldots,r-1$ have
+values at least $h+2$, so none can participate in a cover.
+
+The available exchanges depend only on the first $h$ entries and $b$.
+Thus any sequence of $l$ exchanges can be placed at an arbitrary
+$l$-subset of the $t$ stages. The complementary factors sum to
+$e_{t-l}(v_1,\ldots,v_t)$, the elementary symmetric polynomial. For
+each such exchange sequence with endpoint $A$ we therefore get one term
+\[
+ q^{t-l}e_{t-l}(y_1,\ldots,y_t)\,\Sch_A(y_1,\ldots,y_h)
+\]
+after repeating the arguments. By the elementary Pieri rule
+\cite[Theorem 1, II]{S}, the resulting expansion is multiplicity-free
+for this term. Its endpoints are obtained by $t-l$ successive covers
+$(i,j)$ with $i\le t<j$ and distinct left indices $i$.
+
+To reach $B_t$, each of the first $t$ positions must increase by one.
+There are exactly $t$ operations, each increasing at most one such
+position. Thus every exchange in the transition must increase one of
+these positions by one. Starting at $b=h+1$, this forces the successive
+positions $1,\ldots,l$, and the endpoint is $B_l$. Conversely all these
+exchanges are covers since the values are consecutive. The remaining
+covers $(l+1,h+1),\ldots,(t,h+1)$ satisfy Pieri and give $B_t$.
+Every $l=0,\ldots,t$ consequently contributes exactly $q^{t-l}$.
+\end{proof}
+
+\noindent
+The first $a$ entries of $B_t$ decrease and are larger than all entries
+in positions $a+1,\ldots,h$. Therefore $\mathcal P\Sch_{B_t}=\Sch_\tau$,
+since no move passes position $h$. On surviving Schubert indices
+$\mathcal P$ is injective, being a fixed product of position swaps.
+Lemmas~\ref{copy} and~\ref{count} now prove Theorem~\ref{main}.
+
+\noindent{\bfseries A family with growing multiplicity.}
+At the endpoint $s=n-3$ of Corollary~\ref{range}, the formulas give
+\[
+ w=(1,4,5,\ldots,n,3,2),\quad
+ \sigma=(1,n,2,\ldots,n-1),\quad
+ \tau=(1,4,5,\ldots,n,2,3).
+\]
+Indeed the first $a=n-2$ entries of $\rho$ are $n-1,\ldots,2$,
+the next $n-3$ are $n+1,\ldots,2n-3$, and the remaining nonfixed
+entries are $1,n$. The corresponding entries in $C$ start with
+$n,\ldots,3$, have the same next block, and end in $1,2$.
+Moving the entries of $B_t$ as above gives the stated $\tau$.
+In particular the coefficient is $n-2$ even with just two inverse descents.
+
+
+\section{Other weights and verification}
+\medskip\noindent{\bfseries Restoring all jump rates.}
+In Defant's notation $\eta_w=\prod_{p,k}(x_p+u_k)^{e_{pk}}$.
+By \cite[Lemma 4.4]{D}, each level set $e_{pk}\ge l$ is a Young
+diagram. Its factor is a dominant double Schubert polynomial with the
+second alphabet negated. Split it by length-additive factorizations as
+above. Multiply the resulting terms successively in each alphabet by
+Lam's rule, keeping intermediate indices. This counts every coefficient of
+$\eta_w F_w(q)$, specializing to the original stationary weight at $q=1$.
+Expanding the final Schubert polynomials by the positive transition
+\eqref{trans} therefore gives a weighted combinatorial formula in the sense of
+Kim and Williams~\cite[Problem 11.1]{KW}.
+
+\medskip\noindent{\bfseries Spectral parameters.}
+In \cite[Proposition 3.3]{D}, divide $G_w/\eta_w$ by the outside
+factors $\prod_c Q_{w,c}(t_c)$ as a formal series. The remaining
+formula is $\prod_c P_{p_c}(t_c)$ times the operator at one on
+$B\prod_c\prod_{i\le q_c}(1-t_c z_i)^{-1}$, using Defant's site
+indices $p_c,q_c$. Every inserted coefficient is a complete symmetric
+polynomial on an initial segment of $z$, and each outside coefficient
+is elementary on an initial segment of $x$. Both are covered by the Pieri rules \cite[Theorem 1]{S}. Thus the stripped series has a positive two-alphabet count, also
+with $K_q$ in place of $K_1$. The original unstripped series can have
+negative coefficients \cite[after Theorem 2.5]{D}.
+
+
+\paragraph{Computational checks.}
+All proofs above are independent of computation. As checks, for
+$3\le n\le5$ we expanded \eqref{K} directly by descending move index
+and compared this with the homogeneous trace computed using polynomial
+divided differences. The results agreed for all $1{,}146$ choices of
+state (up to rotation) and length-eligible first index. After setting
+$q=1$ and restoring $\eta_w$, the weights satisfied the polynomial
+stationarity equations, including the cyclic edge, with the stated
+normalization. We checked the word construction on all length-compatible
+triples in $S_4$ and the explicit graded witness on all $768$ states
+beginning with $1$ with at least two inverse descents for $n\le7$.
+
+\paragraph{AI disclosure.}
+ChatGPT was used for mathematical exploration, proof development,
+drafting, reference checks and the computational tests. The text
+was primarily generated by AI.
+
+\clearpage
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\bibitem{BS} N.~Bergeron and F.~Sottile,
+\emph{Schubert polynomials, the Bruhat order, and the geometry of flag manifolds},
+\href{https://arxiv.org/abs/alg-geom/9703001}{\mbox{arXiv:alg-geom/9703001}} (1997).
+\bibitem{C} L.~Cantini,
+\emph{Inhomogenous multispecies TASEP on a ring with spectral parameters},
+\href{https://arxiv.org/abs/1602.07921}{\mbox{arXiv:1602.07921}} (2016).
+\bibitem{D} C.~Defant,
+\emph{Schubert positivity for the inhomogeneous TASEP on a ring},
+\href{https://arxiv.org/abs/2612.35056v1}{\mbox{arXiv:2612.35056v1}} (2026).
+\bibitem{KW} D.~Kim and L.~Williams,
+\emph{Schubert polynomials, the inhomogeneous TASEP, and evil-avoiding permutations},
+\href{https://arxiv.org/abs/2106.13378v2}{\mbox{arXiv:2106.13378v2}} (2022).
+\bibitem{L} T.~Lam,
+\emph{A combinatorial rule for Schubert multiplication},
+\href{https://arxiv.org/abs/2612.22673v2}{\mbox{arXiv:2612.22673v2}} (2026).
+\bibitem{LW} T.~Lam and L.~Williams,
+\emph{A Markov chain on the symmetric group which is Schubert positive?}
+\href{https://arxiv.org/abs/1102.4406}{\mbox{arXiv:1102.4406}} (2011).
+\bibitem{Mac} I.~G.~Macdonald,
+\href{https://www.math.uwaterloo.ca/~opecheni/macdonaldschubert.pdf}{\emph{Notes on Schubert polynomials}},
+Publications du LACIM, vol.~6, Universit\'e du Qu\'ebec \`a Montr\'eal, 1991.
+\bibitem{S} F.~Sottile,
+\emph{Pieri's rule for flag manifolds and Schubert polynomials},
+\href{https://arxiv.org/abs/alg-geom/9505001}{\mbox{arXiv:alg-geom/9505001}} (1995).
+\bibitem{ST} H.~Spink and V.~Tewari,
+\emph{A nonnegative formula for Schubert structure constants},
+\href{https://arxiv.org/abs/2612.18835v1}{\mbox{arXiv:2612.18835v1}} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
+

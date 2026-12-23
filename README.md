@@ -2,7 +2,7 @@
 
 On a ring, adjacent particles with labels $i<j$ swap at rate $x_i+u_{n+1-j}$. After dividing the normalized stationary weight by all its jump-rate factors, how many times does a given pair of Schubert polynomials occur?
 
-These research notes give a finite counting rule and a proposed proof of [Defant's Conjecture 6.1](https://arxiv.org/abs/2612.35056). They also give a grading. For instance, the two occurrences singled out in Section 6 of Defant's paper have different degrees.
+The [combined paper](paper/tasep.pdf) ([pdfLaTeX source](paper/tasep.tex)) gives a finite counting rule and a proof of [Defant's Conjecture 6.1](https://arxiv.org/abs/2612.35056). It also gives a grading. For instance, the two occurrences singled out in Section 6 of Defant's paper have different degrees.
 
 $$
 c^{13524}_{13452,13542}(q)=1+q.
@@ -10,7 +10,9 @@ $$
 
 The original coefficients are obtained at $q=1$. The grading comes from the construction and does not presume a deformation of the Markov chain.
 
-## Results
+## Earlier working notes
+
+The combined paper supersedes these drafts. It proves the graded multiplicity formula directly using the trace and includes the verified references.
 
 * [A positive counting rule](schubert-trace.pdf) ([TeX](schubert-trace.tex)). Complete the Vandermonde, temporarily give the extra letters their own alphabet, then take a trace. The degree bound makes the calculation finite. Each object consists of two permutation labels and two of Lam's odd source words. Section 4 gives the rule, and Section 6 works out the example above.
 * [Exact multiplicities](tasep-multiplicity.pdf) ([TeX](tasep-multiplicity.tex)). For a cyclic representative beginning with 1, the reduced expansion is multiplicity-free exactly when the inverse has at most one descent. The trace note sharpens the explicit witness to $1+q+\cdots+q^t$. Every multiplicity from 2 through $n-2$ occurs already with two inverse descents.
@@ -43,7 +45,7 @@ python trace_check.py
 python check_tasep.py
 ```
 
-The scripts print totals and fail on disagreement. The two PDFs can be rebuilt by running pdfLaTeX twice on each source. The sources use standard TeX Live packages.
+The scripts print totals and fail on disagreement. Rebuild the combined paper with two runs of pdfLaTeX on [paper/tasep.tex](paper/tasep.tex). The sources use standard TeX Live packages.
 
 ## Scope
 

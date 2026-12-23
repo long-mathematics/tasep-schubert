@@ -2,6 +2,14 @@
 
 December 23, 2026. This is a second derivation and computational audit conducted in the same research session. It has no external referee sign-off or new Lean formalization. The two proofs use Defant's Proposition 3.1 as input. Neither uses his positivity conclusion to assert that a signed count must be nonnegative.
 
+## Combined manuscript review
+
+The self-contained [manuscript](paper/tasep.tex) supersedes the two notes. The graded repeated-letter identity is now a direct application of the monomial trace after truncation. Each monomial introduced in the first $t$ slots commutes with every divided difference at an index greater than $a$ since $t\le a$. The prefix operators touch no appended letters. This justifies the order of substitution before the prefix operators. In the case of at most one inverse descent the absence of returns gives a direct proof by ordinary divided differences.
+
+The nine bibliography entries were checked against the primary sources or their author records. In particular, Kim–Williams is the full paper [2106.13378v2](https://arxiv.org/abs/2106.13378v2), not the short conference paper. Macdonald's equations (4.13), (4.15)–(4.16), (6.3) and (6.14) support the basis, transition, splitting and dominant formulas. The counting rule uses Lam v2, Theorem 1.3, Bergeron–Sottile's arXiv Theorem 4.6.1 and Sottile's Theorem 1, part II. The arXiv statement numbers are used throughout. The earlier priority search was repeated for recent work on the two-alphabet model, trace and multiplicity question. The provisional conclusion below is unchanged.
+
+The five programs passed again before deposit. The combined paper built in two pdfLaTeX passes with shell escape disabled, ten pages, no unresolved citations or references. All nine external links and the rendered pages were checked. Source SHA-256 is `b867108e7305b5ca68d1f40d37f2708f3f5bcd13955dc514a821f2b44caee13a`.
+
 ## Proof checks
 
 1. **Orientation and normalization.** The Lehmer code of the permutation on the move side is $c_j=n-j+\lambda_j$. The double Schubert index on the particle side is its inverse. With right-to-left composition the residual permutation is $\rho=\sigma C$. In the constant term, the full Vandermonde contributes $j-1$ powers of $z_j$ before normalization and the denominator has $p_j$ factors. Extraction of $z_j^{-1}$ gives the shift $f_j=p_j-j$. Setting $q=1$ cancels exactly the missing pairs.
