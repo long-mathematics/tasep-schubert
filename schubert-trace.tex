@@ -1,0 +1,355 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{154957}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}A Schubert trace for the TASEP}
+\fancyhead[R]{\small\color{ink}Research note \enspace / \enspace December 23, 2026}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Sch}{\mathfrak S}
+\newcommand{\des}{\operatorname{des}}
+\newcommand{\inv}{\operatorname{Inv}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\colhead}[1]{\par\bigskip\noindent{\large\bfseries\color{ink}#1}\par\medskip}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\raggedbottom
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{ink} A positive counting rule for the two-alphabet\\[4pt] Schubert coefficients of the ring TASEP}\\[8pt]
+{\large A graded trace and a finite degree bound}
+\end{center}
+\noindent
+Defant~\cite{D} proved Schubert positivity for the stationary weights and
+asked for a combinatorial interpretation of the coefficients. We express
+each coefficient as a count of pairs of odd source words in the sense of
+Lam~\cite{L}, with two intermediate permutation labels. The main step
+is to realize the omitted Vandermonde factors in Defant's formula as a
+trace. A grading of this trace gives a polynomial refinement with
+nonnegative coefficients. The result uses ordinary Schubert multiplication
+and the substitution theorem of Bergeron and Sottile~\cite{BS}.
+
+\colhead{1. The graded polynomial}
+Rotate $w\in S_n$, $n\ge3$, to begin with $1$. Starting from the identity,
+rotate the last $H_j$ entries one step to the right at step $j$, where
+$2\le H_1\le\cdots\le H_m\le n-1$ and each $h$ occurs at most $h-1$
+times. This is the unique encoding in \cite[Section 3.1]{D}, with
+$H_j=n-r_j$. Put
+\[
+ \lambda_j=\#\{i:i+H_i\le j\},\quad p_j=H_j+\lambda_j,\quad
+ f_j=p_j-j,\quad c_j=n-j+\lambda_j.
+\]
+Here $0\le\lambda_j<j$, $f_j\ge0$, and the sequence $c$ is weakly
+decreasing because the numbers $i+H_i$ strictly increase. Put
+$B=\prod_{j=1}^m\prod_{k=1}^{c_j}(x_k+z_j)$. Define an operator on
+polynomials in the $z_j$ by
+\begin{equation}\label{K}
+ K_q(g)=\operatorname{CT}_z
+ \frac{g(z)\,\prod_j z_j^{-f_j}\prod_{i<j}(1-z_i/z_j)}
+ {\displaystyle\prod_j\prod_{k=1}^{H_j}(1-u_k/z_j)
+     \prod_j\prod_{i=1}^{\lambda_j}(1-qz_i/z_j)} .
+\end{equation}
+Expand each inverse factor as a geometric series. For $m=0$ use the
+identity operator. Define
+\[
+ F_w(q)=K_q(B)=\sum_{\sigma,\tau}c^w_{\sigma,\tau}(q)
+       \Sch_\sigma(x)\Sch_\tau(u).
+\]
+At $q=1$, cancelling precisely the factors with $i\le\lambda_j$
+recovers Defant's Proposition 3.1, since the remaining numerator has
+$j-1-\lambda_j$ linear factors in column $j$ before normalization.
+Thus $F_w(1)=\psi_w/\eta_w$ with his conventions. The parameter $q$
+grades an algebraic construction. No new stochastic rates are assumed.
+
+\begin{thm}\label{result}
+For every $w,\sigma,\tau$, $c^w_{\sigma,\tau}(q)\in\mathbb N[q]$.
+In each such polynomial, the coefficient of $q^b$ counts the tuples specified in Section 4.
+At $q=1$ it gives the requested two-alphabet count.
+\end{thm}
+\noindent
+In fact $K_q$ sends every Schubert-positive input in $z$ to a graded
+Schubert-positive output in $u$. For this assertion the two flags
+$H,\lambda$ may be arbitrary weakly increasing nonnegative integer
+sequences with $\lambda_j<j$ and $H_j+\lambda_j\ge j$.
+
+\newpage
+\colhead{2. Restoring a full Vandermonde}
+Take the more general sequences in Theorem~\ref{result} and assume $m>0$.
+Write $r=\lambda_m$, $P=p_m$. Form a word $Y$ of length $P$ by
+appending, at step $j$, the as yet unused variables up to $u_{H_j}$,
+then those up to $v_{\lambda_j}$, in increasing order within each
+alphabet. Its first $p_j$ letters form the set
+$U_j\cup V_j=\{u_1,\ldots,u_{H_j}\}\cup\{v_1,\ldots,v_{\lambda_j}\}$.
+Write $\mathcal A(g)$ for the expression in \eqref{K} with each
+$qz_i$ in the denominator replaced by the independent $v_i$.
+
+\begin{lem}\label{open}
+Start with $g(y_1,\ldots,y_m)$ in $P$ variables. For $j=m,m-1,\ldots,1$
+apply, in order, the divided differences
+$\partial_j,\ldots,\partial_{p_j-1}$, where
+$\partial_i=(1-s_i)/(y_i-y_{i+1})$. Evaluate the result on $Y$.
+This gives $\mathcal A(g)$.
+\end{lem}
+\begin{proof}
+Rewrite the constant term as extraction of $\prod_j z_j^{-1}$ at
+infinity with numerator $g(z)\prod_{i<j}(z_j-z_i)$ and denominator
+$\prod_j\prod_{s\le p_j}(z_j-y_s)$. This uses
+$f_j=p_j-j$. Take distinct indeterminates $y_s$. Partial fractions
+in increasing order of $j$ choose an unused letter from the first
+$p_j$ slots. Each earlier choice cancels its matching factor in every
+later denominator. The weight for choosing $a$ from the current set
+$A$ is $\prod_{b\in A\setminus\{a\}}(a-b)^{-1}$.
+
+Compute this sum backwards. The slots before $j$ hold the earlier
+choices, and slots $j$ through $p_j$ are the current set. For a
+polynomial $G$ symmetric in slots $j+1,\ldots,p_j$, the indicated
+divided differences give precisely this weighted sum with each
+possible letter brought to slot $j$. Indeed, write $G$ as a polynomial
+in $y_j$ over the symmetric functions of the whole block, using
+$e_d(A\setminus y_j)=e_d(A)-y_j e_{d-1}(A\setminus y_j)$.
+Ordinary univariate interpolation proves the assertion term by term.
+The result is symmetric in the entire block, so the symmetry needed
+at the preceding step follows from $p_{j-1}\le p_j$. The base case
+holds because $g$ uses no slot after $m$. This proves the identity.
+\end{proof}
+
+\noindent
+On an ordinary Schubert polynomial $\Sch_\nu$ the operators before
+evaluation either give zero or a single $\Sch_\gamma$. Denote this
+partial map by $D(\nu)=\gamma$. Move the entry at position $j$ to
+$p_j$ in the given decreasing order of $j$, aborting unless every swap
+removes an inversion. In particular $D$ is injective on its domain.
+The resulting index has last descent at most $P$. As usual, the identity
+has last descent zero.
+
+\newpage
+\colhead{3. Closing the trace and bounding the degree}
+Let $E_b$ be the homogeneous degree $b$ part of
+$\mathbb Z[v_1,\ldots,v_r]$. Define a map on this finite free module
+with coefficients in $\mathbb Z[u]$ by
+\[
+ T_{g,b}(a)=\operatorname{pr}_{\deg_v=b}
+       \mathcal A\big(g(z)\,a(z_1,\ldots,z_r)\big).
+\]
+For $r=0$ use $E_0=\mathbb Z$ and $E_b=0$ for $b>0$.
+
+\begin{lem}\label{trace}
+For every polynomial $g$,
+\[
+ K_q(g)=\sum_{b\ge0}q^b\operatorname{tr}(T_{g,b}).
+\]
+For $g=\Sch_\rho(z_1,\ldots,z_m)$, with last descent at most $m$,
+the trace vanishes for
+\[
+ b>M(\rho):=\sum_{j=1}^m d_j\big(\operatorname{code}_j(\rho)-f_j\big),
+ \qquad d_j=\begin{cases}0&\lambda_j=0,\\
+                    1+d_{\lambda_j}&\lambda_j>0.\end{cases}
+\]
+\end{lem}
+\begin{proof}
+In the monomial basis the trace sums
+$[v^\alpha]\mathcal A(gz^\alpha)$ over $|\alpha|=b$.
+Multiplication by $q^{|\alpha|}$ and summation replace $v_i$ by $qz_i$
+\emph{inside the constant term}. This is a formal identity in $q$,
+valid one coefficient at a time.
+
+For finiteness, take a monomial $z^a$ in $g$. A power of $z_i/z_j$
+transfers one unit per exponent from $j$ to $i<j$. The $u$ factors
+remove units. Constant term balance starts at $a$ and ends at $f$.
+The sequence $d$ is nonnegative and weakly increasing by induction.
+Every transfer contributing $q$ lowers the weighted sum of units by
+at least one. Other transfers and removals cannot increase it. Thus
+$b\le d\cdot(a-f)$. Weighting instead by $j$ bounds the total number
+of transfers and removals, so only finitely many terms enter.
+
+For completeness, every monomial of $\Sch_\rho$ has weighted degree
+at most $d\cdot\operatorname{code}(\rho)$. In last-descent transition
+at position $s$, first swap with the last smaller entry to form $v$.
+Its code loses one at $s$ and is otherwise unchanged. The term
+$z_s\Sch_v$ restores that unit. Other terms are $\Sch_{v(i,s)}$
+for covers $i<s$. Such a cover increases only the code at $i$ by
+$1+k$ and decreases that at $s$ by $k$, where $k$ counts values
+strictly between $v_i,v_s$ to the right of $s$. No intermediate
+position has such a value. Relative to $\rho$ this moves $1+k$ units
+left. Induct on length and, at equal length, on the sum of position
+times code entry, which strictly decreases. Extend $d$ constantly
+past $m$ if necessary.
+\end{proof}
+\noindent
+The bound concerns each whole trace. Its use to truncate a nonnegative
+count is justified by the Schubert basis computation below.
+
+\newpage
+\colhead{4. The positive rule}
+Let $a_{ij}^k$ denote ordinary Schubert structure constants.
+Take $C$ with code $(c_1,\ldots,c_m,0,\ldots)$, and compose
+permutations from right to left. For $\sigma$ put
+$\rho=\sigma C$. Return zero unless
+\[
+ \ell(C)=\ell(\rho)+\ell(\sigma),\qquad
+ \ell(\tau)=\ell(\rho)-\sum_j f_j,\qquad
+ \operatorname{lastdes}(\tau)\le H_m .
+\]
+For $m=0$ there is just one empty object for $\sigma=\tau=\mathrm{id}$.
+For $m>0$, perform the following finite construction.
+
+\begin{enumerate}
+\item Choose $0\le b\le M(\rho)$ and a permutation $\beta$ of length
+$b$ with last descent at most $r$. Choose $\nu$ of length
+$\ell(\rho)+b$ with last descent at most $m$ for which $D(\nu)=\gamma$
+exists. These choices are finite by enumerating weak compositions
+as Lehmer codes.
+\item Color $Y$ by its alphabets. Append one $u$, then $s$ copies of
+$u$ and $s$ copies of $v$, where $s=1+\ell(\gamma)$. Let $A,B'$ be
+the resulting color counts. Form $\pi$ by filling the $u$ positions
+with $1,\ldots,A$ and the $v$ positions with $A+1,\ldots,A+B'$, each
+in order. In $\tau\times\beta$ use blocks of sizes $A,B'$ with fixed
+points appended. If either index fails to fit, skip this choice.
+\item Choose one Lam odd source word for each of the two triples
+\[
+ (\rho,\beta,\nu),\qquad
+ (\pi,\gamma,(\tau\times\beta)\pi).
+\]
+Count each tuple $(\beta,\nu,\text{word}_1,\text{word}_2)$ once with
+weight $q^b$. Equivalently one may record $\gamma$ in place of $\nu$.
+\end{enumerate}
+
+\noindent
+Here is the finite word test from \cite[Theorem 1.3]{L}. For a triple
+$(i,j,k)$ use two tagged inversion sets of $i,j$ and the inversion
+set of $k$. A placement bijects the tagged union to the latter,
+sending $(a,b)$ to $(c,d)$ only if $c\le a<b\le d$. Record image
+first coordinates by source row, sorting within each row, processing
+the two tags in order. Record image second coordinates by source
+column in the same manner. These are the source and target words.
+Tabulate the parity of placement counts for each word pair. A source
+word qualifies precisely when its row lies outside the binary span of
+lexicographically earlier rows. This is equivalent to Lam's separating
+subset test by elementary linear duality. One counts qualifying rows,
+not placements or separating subsets. The parity test is global and
+can be expensive.
+
+\medskip\noindent
+The formula for the resulting generating function is
+\begin{equation}\label{rule}
+ \boxed{\displaystyle c^w_{\sigma,\tau}(q)=
+  \sum_{b,\beta,\nu}q^b a_{\rho,\beta}^\nu\,
+       a_{\pi,\gamma}^{(\tau\times\beta)\pi}.}
+\end{equation}
+
+\newpage
+\colhead{5. Proof of the rule and consequences}
+\begin{proof}[Proof of Theorem~\ref{result}]
+The diagram of $C$ is a partition. Transposing it in the dominant
+double Schubert formula gives $B=\Sch_{C^{-1}}(x;-z)$.
+The usual length-additive splitting of the double Schubert polynomial
+gives $[\Sch_\sigma(x)]B=\Sch_{\rho}(z)$ precisely under the first
+length test, and zero otherwise. Indeed $C^{-1}=\rho^{-1}\sigma$.
+The length test implies inversion containment
+$\operatorname{Inv}(\rho)\subseteq\operatorname{Inv}(C)$ by counting
+pairs on which the two permutations disagree. In particular the last
+descent of $\rho$ is at most $m$. The other tests follow from
+homogeneity in \eqref{K} and the variables present.
+
+Compute the trace in Lemma~\ref{trace} in the basis $\Sch_\beta$ of
+$E_b$. This basis consists of indices with length $b$ and last descent
+at most $r$, by triangularity in the Lehmer codes. First multiply
+$\Sch_\rho\Sch_\beta$ in $z$ to get coefficients $a_{\rho,\beta}^\nu$.
+All indices have last descent at most $m$. Apply Lemma~\ref{open}.
+On a surviving index the resulting polynomial is $\Sch_\gamma(Y)$.
+By Bergeron and Sottile~\cite[Theorem 4.6.1]{BS},
+\[
+ [\Sch_\tau(u)\Sch_\beta(v)]\Sch_\gamma(Y)
+      =a_{\pi,\gamma}^{(\tau\times\beta)\pi}.
+\]
+Explicitly take their prefix length $P+1$, strictly beyond the last
+descent, and padding parameter $s>\ell(\gamma)$, with the first $s$
+padding positions assigned to $u$. The extra prefix letter is unused.
+The diagonal condition requires the \emph{same} $\beta$ on both sides.
+Thus the trace gives \eqref{rule}. Both constants are nonnegative and
+Lam's theorem counts them as stated. This proves degreewise positivity
+even for the general operator, starting directly with any $\Sch_\rho$.
+At $b=0$ the first product has only $\nu=\rho$. The second step
+then specializes the $v$ letters to zero.
+\end{proof}
+
+\noindent{\bfseries A refinement of the multiplicity witness.}
+Use the indices, $a,h,t,k,V$ and $B_j$ of the companion note~\cite{M}.
+For these indices,
+\[
+ c^w_{\sigma,\tau}(q)=1+q+\cdots+q^t .
+\]
+Indeed at each step after $k$ the maximal power in the last variable
+already equals $f_j$. Only constant terms in the remaining ratios
+can contribute. In the block $a+1,\ldots,k$, every denominator
+variable $qz_i$ in \eqref{K} has $i\le t\le a$. Extract this block
+first, keeping those letters independent until after the block.
+The calculation of \cite[Lemma 5]{M} now gives
+$\Sch_V(y_1,\ldots,y_h,qy_1,\ldots,qy_t)$ before the prefix operators.
+The unique contributions with $j$ exchanges from \cite[Lemma 6]{M}
+have weights $q^{t-j}$. This also explains why the first occurrence of
+a repeated coefficient can already be seen in two distinct degrees.
+
+\newpage
+\colhead{6. Examples and other weights}
+\noindent{\bfseries Two concrete objects.}
+For $w=13524$ and $(\sigma,\tau)=(13452,13542)$, the move heights
+are $(2,3,4,4)$ and the word is $u_1u_2u_3u_4v_1$. Here
+$\rho=256413$, and the count of \cite[Section 6]{D} refines to $1+q$.
+The table gives both objects. To keep words compact, coordinates
+in the two word columns start at zero as in the companion code.
+\[
+\begin{array}{ccccc}
+ b&\beta&\gamma&\text{first word}&\text{second word}\\\hline
+ 0 & \mathrm{id}&125463&011122233&1444442234\\
+ 1 & 21&135462&0111222330&444444412234
+\end{array}
+\]
+For another example, $w=15432$ has word
+$u_1u_2u_3v_1u_4v_2v_3$ and
+$c^{15432}_{2753146,\mathrm{id}}(q)=q+q^2$.
+This case requires more than a single block of appended letters.
+
+\medskip\noindent{\bfseries Restoring all jump rates.}
+In Defant's notation $\eta_w=\prod_{p,k}(x_p+u_k)^{e_{pk}}$.
+By \cite[Lemma 4.4]{D}, each level set $e_{pk}\ge l$ is a Young
+diagram. Its factor is a dominant double Schubert polynomial with the
+second alphabet negated. Split it by length-additive factorizations as
+above. Multiply the resulting terms successively in each alphabet by
+Lam's rule, keeping intermediate indices. This counts every coefficient of
+$\eta_w F_w(q)$, specializing to the original stationary weight at one.
+Together with ordinary pipe dreams for the final Schubert polynomials,
+this also gives a weighted combinatorial formula in the sense of
+Kim and Williams~\cite[Problem 11.1]{KW}.
+
+\medskip\noindent{\bfseries Spectral parameters.}
+In \cite[Proposition 3.3]{D}, divide $G_w/\eta_w$ by the outside
+factors $\prod_c Q_{w,c}(t_c)$ as a formal series. The remaining
+formula is $\prod_c P_{p_c}(t_c)$ times the operator at one on
+$B\prod_c\prod_{i\le q_c}(1-t_c z_i)^{-1}$, using Defant's site
+indices $p_c,q_c$. Every inserted coefficient is a complete symmetric
+polynomial on an initial segment of $z$, and each outside coefficient
+is elementary on an initial segment of $x$. Both have positive Schubert
+rules. Thus the stripped series has a positive two-alphabet count, also
+with $K_q$ in place of $K_1$. The original unstripped series can have
+negative coefficients.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{BS} N. Bergeron and F. Sottile, \emph{Schubert polynomials, the Bruhat order, and the geometry of flag manifolds}, \href{https://arxiv.org/abs/alg-geom/9703001}{arXiv:alg-geom/9703001}.
+\bibitem{D} C. Defant, \emph{Schubert Positivity for the Inhomogeneous TASEP on a Ring}, \href{https://arxiv.org/abs/2612.35056v1}{arXiv:2612.35056v1}.
+\bibitem{KW} D. Kim and L. Williams, \href{https://people.math.harvard.edu/~williams/papers/Evil.pdf}{\emph{Schubert polynomials, the TASEP, and evil-avoiding permutations}}, Section 11.
+\bibitem{L} T. Lam, \emph{A combinatorial rule for Schubert multiplication}, \href{https://arxiv.org/abs/2612.22673v2}{arXiv:2612.22673v2}.
+\bibitem{M} \emph{Exact Schubert multiplicities for the inhomogeneous TASEP on a ring}, companion research note, December 23, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
+

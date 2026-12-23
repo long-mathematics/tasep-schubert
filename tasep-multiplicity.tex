@@ -1,0 +1,371 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{154957}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Schubert multiplicities on a ring}
+\fancyhead[R]{\small\color{ink}Research note \enspace / \enspace December 23, 2026}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Sch}{\mathfrak S}
+\newcommand{\des}{\operatorname{des}}
+\newcommand{\inv}{\operatorname{Inv}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\colhead}[1]{\par\bigskip\noindent{\large\bfseries\color{ink}#1}\par\medskip}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Exact Schubert multiplicities for the\\[4pt] inhomogeneous TASEP on a ring}\\[10pt]
+{\large A proof of Defant's Conjecture 6.1}
+\end{center}
+\noindent
+For a permutation $w\in S_n$ beginning with $1$, let $F_w$ be the stationary
+weight divided by its maximal product of jump rates, in the normalization
+of Defant~\cite{D}. Write
+\[
+ F_w=\sum_{\sigma,\tau}c^w_{\sigma,\tau}\Sch_\sigma(x)\Sch_\tau(u).
+\]
+We construct a coefficient of explicitly determined multiplicity by following the first
+group of missing factors in Defant's Vandermonde product. The method also
+gives two distinct contributions to the example at the start of his Section~6.
+
+\colhead{1. The result}
+Use Defant's moves \cite[Section 3.1]{D}. Starting at $12\cdots n$, a move
+of height $H$ rotates the last $H$ entries one place to the right.
+The heights $H_1,\ldots,H_m$ are weakly increasing, with
+$2\le H_j\le n-1$ and at most $H-1$ copies of $H$. This is his
+$H_j=b_j+1=n-r_j$. For $m>0$ put $a=H_1$.
+
+\begin{thm}\label{main}
+The two-alphabet expansion of $F_w$ is multiplicity-free exactly when
+$\des(w^{-1})\le1$. If $\des(w^{-1})\ge2$, then $m>a$. Define
+\[
+ h=H_{a+1},\qquad e=\max\{j:H_j=h\},\qquad
+ t=\#\{i:i+H_i\le e\}.
+\]
+The indices constructed in Sections 3 and 4 satisfy
+$\boxed{\,c^w_{\sigma,\tau}=t+1\,}$, where $t\ge1$.
+\end{thm}
+
+\noindent
+In a move of height $H$, the last entry $p$ crosses $p-1$ because
+$p>n-H+1$ by the bound on repetitions. If $p<n$ it also crosses $p+1$.
+Thus the inverse descent count increases by one precisely when $p=n$.
+The first move takes $n$ to position $n-a+1$. Every later rotation
+involving this position or one to its right has height at least $a$.
+Consequently the second move of $n$ occurs at step $a+1$, if reached.
+This proves the criterion $m>a$ for two or more inverse descents.
+If there are fewer, the single double Schubert formula of Kim and
+Williams gives multiplicity-freeness as explained in \cite[Section 6]{D}.
+
+\begin{cor}\label{range}
+For each $n\ge4$, every integer from $2$ to $n-2$ occurs as a
+coefficient for a state with exactly two inverse descents.
+\end{cor}
+\noindent
+Indeed, use $n-3$ copies of $n-2$ followed by $s+1$ copies of $n-1$,
+where $1\le s\le n-3$. Then $t=s$ and the state is
+$1,(n-s+1),\ldots,n,3,2,4,\ldots,(n-s)$, omitting any empty interval.
+Its inverse descents are $2$ and $n-s$.
+
+\newpage
+\colhead{2. Reducing the coefficient to a calculation in one alphabet}
+Put
+\[
+ \lambda_j=\#\{i:i+H_i\le j\},\qquad d_j=j-1-\lambda_j,\qquad
+ f_j=H_j-1-d_j=H_j+\lambda_j-j .
+\]
+The sequence $\lambda$ increases by zero or one at each step, and
+$d_j\le H_j-1$ since an active predecessor $i$ satisfies $j-i<H_i\le H_j$.
+For a polynomial in the move variables $z_j$, define
+\[
+ \cR_j g=[z_j^{-1}]_\infty
+ \frac{g}{\prod_{q=1}^{H_j}(z_j-u_q)},\quad
+ D=\prod_{j=1}^m\prod_{\lambda_j<i<j}(z_j-z_i),\quad
+ B=\prod_{j=1}^m\prod_{p=1}^{n-1-d_j}(x_p+z_j).
+\]
+The starting point is Defant's Proposition 3.1,
+$F_w=(\prod_j\cR_j)(DB)$. Write $C$ for the permutation with
+Lehmer code $(n-1-d_j)_{j=1}^m$ followed by zeros.
+The code is weakly decreasing, so $B=\Sch_{C^{-1}}(x;-z)$ by the
+dominant formula and transposition of the diagram.
+
+For a permutation $\rho$ write $\inv(\rho)=\{(i,j):i<j,\ \rho_i>\rho_j\}$.
+If $\inv(\rho)\subseteq\inv(C)$, set
+$\sigma=\rho C^{-1}$, composing maps from right to left. Then
+$\ell(\sigma)=\ell(C)-\ell(\rho)$ by counting pairs ordered differently
+by $\rho$ and $C$. The double Schubert splitting formula gives
+\begin{equation}\label{split}
+ [\Sch_\sigma(x)]F_w
+   =\left(\prod_j\cR_j\right)(D\Sch_\rho(z)).
+\end{equation}
+Indeed $C^{-1}=\rho^{-1}\sigma$ is length additive, and the left
+factor is uniquely determined by the right factor. Equivalently, apply
+the divided differences removing $\sigma$ on the right and set $x=0$.
+
+\begin{lem}\label{last}
+If $\rho$ is increasing after position $j$ and its $j$th code entry is $b$,
+then $\Sch_\rho$ has degree $b$ in $z_j$. Its leading coefficient in
+$z_j$ is the Schubert polynomial obtained by sorting positions $j,j+1,\ldots$
+of $\rho$ increasingly.
+\end{lem}
+\begin{proof}
+For $b=0$ this follows from the last descent bound on the variables.
+Otherwise the last descent is $j$. Put $s=\max\{i:\rho_i<\rho_j\}$
+and $v=\rho(j,s)$, with $(j,s)$ a transposition of positions.
+The last descent transition, a consequence of Monk's formula, gives
+\begin{equation}\label{trans}
+ \Sch_\rho=z_j\Sch_v+
+ \sum_{\substack{i<j\\ \ell(v(i,j))=\ell(v)+1}}\Sch_{v(i,j)} .
+\end{equation}
+The tail beyond $j$ remains increasing in each term. The $j$th code
+entry of $v$ is $b-1$ and the other terms have $j$th entry at most
+$b-1$. Induction proves the claim since sorting from $j$ gives the
+same result for $v$ and $\rho$.
+\end{proof}
+Hence if $b=f_j$ at the last remaining step, only the leading term
+both of $\Sch_\rho$ and of $\prod_{\lambda_j<i<j}(z_j-z_i)$ survives
+$\cR_j$. Their total degree in $z_j$ is $H_j-1$.
+
+\newpage
+\colhead{3. Constructing the first index}
+Assume $m>a$ and take $h,e,t$ from Theorem~\ref{main}. Put
+\[
+ k=t+H_t,\qquad L=h+t .
+\]
+We have $h>a$ by the bound on repetitions, $\lambda_{a+1}=1$,
+and $e\le a+h-1<(a+1)+H_{a+1}$. Thus $1\le t\le a$.
+Moreover $a+1\le k\le e$, $H_t<h$ (otherwise the block of $h$'s
+from $t$ to $k$ is too long), and $\lambda_k=t$.
+The steps $a+1,\ldots,k$ all have height $h$.
+
+Write $M_{p\to q}$ for removing the entry at position $p$ and
+reinserting it at position $q$, shifting intervening entries. Append
+fixed points to permutations as needed. Begin with
+\begin{equation}\label{start}
+ V=(\underbrace{h,h-1,\ldots,h-a+1}_{a},\
+        1,\ldots,h-a,\ h+2,\ldots,L+1,\ h+1).
+\end{equation}
+For $j=a+1,\ldots,m$ in increasing order, perform
+$M_{H_j+\lambda_j\to j}$. Call the result $\rho$ and take
+$\sigma=\rho C^{-1}$.
+
+\begin{lem}\label{valid}
+This $\rho$ satisfies $\inv(\rho)\subseteq\inv(C)$. After all
+steps $j>k$ have been integrated out in \eqref{split}, the permutation
+index of the integrand is exactly the one constructed by stopping at $k$.
+\end{lem}
+\begin{proof}
+For $a<j\le k$ the selected positions have the following description.
+When $\lambda_j$ increases to $s$, the chosen value is $h+s+1$, a new
+maximum. At a step without an increase, the chosen value is the largest
+unused member of $1,\ldots,h-a$. Indeed, the list after the already
+chosen positions consists of the remaining small values in order, then
+the as yet unchosen values in $h+2,\ldots,L+1$, then $h+1$ and the
+fixed tail. The first $h+\lambda_j$ slots include exactly the chosen
+entries, the available small values and, at an increase, the next
+large value. There is enough room since $k-t=H_t<h$.
+At step $k$ the tail after $k$ is therefore increasing.
+
+For $j>k$ the tail stays increasing, so the selected entry has code
+$H_j+\lambda_j-j=f_j$. The assertion about integration follows
+successively from Lemma~\ref{last}. At any new increase of $\lambda$
+after $k$ the selected position is strictly beyond all earlier selection
+positions and beyond $L+1$, since such a step has $H_j>h$.
+It supplies a new maximum. All chosen values are at most
+$n+\lambda_m$, and the tail after $m$ is increasing.
+
+Finally the code of $C$ selects the $(n-j+1+\lambda_j)$th unused
+number at step $j$. At $j=1$ and each increase of $\lambda$ this
+is $n+\lambda_j$, a new maximum. Otherwise it is a new minimum among
+selected entries, namely $n-d_j$. This follows by induction since the
+selected set is an interval. The remaining tail begins with
+$1,\ldots,n-1-d_m$, followed by integers greater than $n+\lambda_m$.
+Thus the only restrictions on inversions inside the prefix are the
+new maxima, and every prefix position in $C$ inverts the first
+$n-1-d_m$ tail positions. These facts give the desired inclusion.
+\end{proof}
+
+\newpage
+\colhead{4. Reintroducing the missing factors}
+In variables $y$, write $\DD_{j,p}$ for applying, in order, $\partial_j,\partial_{j+1},\ldots,\partial_{p-1}$.
+On Schubert indices this moves the entry at $j$ to $p$
+if each swap removes an inversion, and gives zero otherwise. Define
+$\mathcal P$ by applying $\DD_{j,H_j}$ for $j=a,a-1,\ldots,1$ in that order.
+
+\begin{lem}\label{copy}
+With the index $\sigma$ of Section 3,
+\begin{equation}\label{copyeq}
+ [\Sch_\sigma(x)]F_w =
+ \mathcal P\big(\Sch_V(y_1,\ldots,y_h,y_1,\ldots,y_t)\big)
+ \big|_{y=u}.
+\end{equation}
+The substitution of the last $t$ arguments precedes $\mathcal P$.
+\end{lem}
+\begin{proof}
+Here are details of the divided difference calculation. For distinct
+$u_i$, evaluating $\cR_j$ by partial fractions, in order of increasing
+$j$, amounts to choosing a value for $z_j$ from $u_1,\ldots,u_{H_j}$
+excluding $z_i$ with $\lambda_j<i<j$. Those active values are distinct
+because they were excluded from one another's choices. Their factors
+cancel from the denominator. A choice of $v$ from the remaining set
+$A$ has multiplier $\prod_{q\in A\setminus\{v\}}(v-q)^{-1}$.
+All factors involving future choices are retained.
+
+For nested lists with no returns, the sum over choices is computed
+backwards by $\DD_{j,p_j}$, where $p_j$ is the length of the list
+before deletions of previous choices. To see this, keep chosen values in
+positions $1,\ldots,j-1$. The unused ones through $p_j$ form the next
+pool. For a function symmetric in positions $j+1,\ldots,p_j$,
+$\DD_{j,p_j}$ is exactly the sum over that pool with the multipliers
+above, by the ordinary divided difference interpolation formula in slots
+$j,\ldots,p_j$. The result is symmetric in all those slots. This proves
+the rule by backward induction when the $p_j$ are nondecreasing.
+
+After Lemma~\ref{valid}, fix the first $a$ choices. For $a<j\le k$,
+all exclusions that have expired come from the first $a$ positions.
+Use the nested lists of length $h+\lambda_j$ obtained by appending
+fresh variables $v_1,\ldots,v_{\lambda_j}$ to the list of length $h$,
+keeping the first $a$ choices at its front. After the calculation set
+$v_i=z_i$ for $1\le i\le t$. This restores precisely the expired values.
+There are no coincident values in a pool, since the original copies
+were already removed. The resulting sum is the required conditional sum.
+
+The operators $\DD_{j,h+\lambda_j}$ for $j=k,\ldots,a+1$ undo the
+moves in Section 3. Each selected entry was larger than every entry it
+crossed, by the ordered list in Lemma~\ref{valid}. The result is therefore
+$\Sch_V$. Substituting the chosen values for the appended variables gives
+the repeated arguments in \eqref{copyeq}. The polynomial is symmetric
+in the unused slots $a+1,\ldots,h$ because $V$ increases there. The
+first $a$ choices now give $\mathcal P$ by the same interpolation rule.
+The identity extends from distinct $u_i$ by polynomiality.
+\end{proof}
+
+\newpage
+\colhead{5. Counting the contributions}
+Let $B_0$ be the permutation formed from the first $h$ entries of $V$
+by appending $h+1$. For $0\le q\le t$ form $B_q$ by adding one to the
+first $q$ entries of $B_0$ and subtracting $q$ from its last entry.
+In particular, $B_q$ is obtained from $B_{q-1}$ by interchanging
+positions $q,h+1$, whose values are consecutive and increasing.
+Define $\tau$ by starting from $B_t$ and applying $M_{j\to H_j}$ for
+$j=a,a-1,\ldots,1$.
+
+\begin{lem}\label{count}
+The coefficient of $\Sch_{B_t}$ in
+$\Sch_V(y_1,\ldots,y_h,y_1,\ldots,y_t)$ is exactly $t+1$.
+\end{lem}
+\begin{proof}
+First use independent final variables $v_1,\ldots,v_t$.
+Apply \eqref{trans} at positions $r=L,L-1,\ldots,h+1$.
+At each stage the entry at $r$ is $r+1$, the entry at $r+1$ is a
+value $b\le h+1$, and later positions are fixed. The transition fixes
+$r+1$ and puts $b$ in position $r$. It then either records the factor
+$v_{r-h}$ or exchanges $b$ with a smaller value at $i\le h$ by a
+Bruhat cover. The new value at position $r$ is passed to the next
+stage. Indeed, the intervening positions $h+1,\ldots,r-1$ have
+values at least $h+2$, so none can participate in a cover.
+
+The available exchanges depend only on the first $h$ entries and $b$.
+Thus any sequence of $q$ exchanges can be placed at an arbitrary
+$q$-subset of the $t$ stages. The complementary factors sum to
+$e_{t-q}(v_1,\ldots,v_t)$, the elementary symmetric polynomial. For
+each such exchange sequence with endpoint $A$ we therefore get one term
+\[
+ e_{t-q}(y_1,\ldots,y_t)\,\Sch_A(y_1,\ldots,y_h)
+\]
+after repeating the arguments. By the elementary Pieri rule
+\cite[Theorem 1, II]{S}, the resulting expansion is multiplicity-free
+for this term. Its endpoints are obtained by $t-q$ successive covers
+$(i,j)$ with $i\le t<j$ and distinct left indices $i$.
+
+To reach $B_t$, each of the first $t$ positions must increase by one.
+There are exactly $t$ operations, each increasing at most one such
+position. Thus every exchange in the transition must increase one of
+these positions by one. Starting at $b=h+1$, this forces the successive
+positions $1,\ldots,q$, and the endpoint is $B_q$. Conversely all these
+exchanges are covers since the values are consecutive. The remaining
+covers $(q+1,h+1),\ldots,(t,h+1)$ satisfy Pieri and give $B_t$.
+Every $q=0,\ldots,t$ consequently contributes exactly once.
+\end{proof}
+
+\noindent
+The first $a$ entries of $B_t$ decrease and are larger than all entries
+in positions $a+1,\ldots,h$. Therefore $\mathcal P\Sch_{B_t}=\Sch_\tau$,
+since no move passes position $h$. On surviving Schubert indices
+$\mathcal P$ is injective, being a fixed product of position swaps.
+Lemmas~\ref{copy} and~\ref{count} now prove Theorem~\ref{main}.
+
+\newpage
+\colhead{6. Two examples and the scope of the argument}
+\noindent{\bfseries The coefficient singled out by Defant.}
+For $w=13524$, we have $H=(2,3,4,4)$, $a=2$, $h=4$, $t=1$, and
+$C=546312$. Our constructed pair is $(15234,15324)$.
+We can also recover the different pair $(13452,13542)$ asked about
+in \cite[Section 6]{D}. For $\sigma=13452$ the splitting in
+\eqref{split} selects $\rho=\sigma C=256413$, with
+$\ell(\rho)=9=\ell(C)-3$.
+Here use both stages $4,3$ of the constant height block, without
+truncation. They each have list length five. The operators
+$\DD_{4,5},\DD_{3,5}$ carry $256413$ to $256143$ and then $251463$.
+In the notation of Lemma~\ref{copy}, transition at position five gives
+\[
+ \Sch_{251463}(y_1,y_2,y_3,y_4,v_1)
+   =v_1\Sch_{25143}+\Sch_{35142}+\Sch_{25341}.
+\]
+Upon setting $v_1=y_1$, there are exactly two contributions to
+$\Sch_{35142}$:
+\begin{enumerate}
+\item The transition exchanges positions $1,5$ immediately.
+\item The transition takes the variable term. Monk's formula for
+$y_1\Sch_{25143}$ then exchanges positions $1,5$.
+\end{enumerate}
+Both contributions survive $\partial_2$ followed by $\partial_1$,
+which sends $35142$ to $31542$ and then to $13542$. Injectivity on
+surviving indices excludes any other contribution. This identifies two
+combinatorial choices for this coefficient without computing $F_{13524}$
+in monomials.
+
+\medskip
+\noindent{\bfseries A family with growing multiplicity.}
+At the endpoint $s=n-3$ of Corollary~\ref{range}, the formulas give
+\[
+ w=(1,4,5,\ldots,n,3,2),\quad
+ \sigma=(1,n,2,\ldots,n-1),\quad
+ \tau=(1,4,5,\ldots,n,2,3).
+\]
+Indeed the first $a=n-2$ entries of $\rho$ are $n-1,\ldots,2$,
+the next $n-3$ are $n+1,\ldots,2n-3$, and the remaining nonfixed
+entries are $1,n$. The corresponding entries in $C$ start with
+$n,\ldots,3$, have the same next block, and end in $1,2$.
+Moving the entries of $B_t$ as in Section 5 gives the stated $\tau$.
+In particular the coefficient is $n-2$ even with just two inverse descents.
+
+\medskip
+\noindent{\bfseries Checks and limits.}
+The companion script checks the index construction through $n=9$.
+For all $768$ states beginning with $1$ with at least two inverse descents
+through $n=7$, it also expands $\Sch_\rho$ and evaluates \eqref{split}
+by direct coefficient extraction and ordinary divided differences.
+These checks use Defant's formula. The proof gives one prescribed
+coefficient per state. A positive rule for every pair and the separate
+one-alphabet classification in \cite[Question 6.2]{D} remain open here.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{D} C. Defant, \emph{Schubert Positivity for the Inhomogeneous TASEP on a Ring},
+\href{https://arxiv.org/abs/2612.35056v1}{arXiv:2612.35056v1} (2026).
+\bibitem{S} F. Sottile, \emph{Pieri's rule for flag manifolds and Schubert polynomials},
+\href{https://arxiv.org/abs/alg-geom/9505001}{arXiv:alg-geom/9505001} (1995).
+\end{thebibliography}
+\endgroup
+\end{document}
+
