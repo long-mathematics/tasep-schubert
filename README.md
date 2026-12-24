@@ -1,6 +1,8 @@
 # Schubert coefficients for the inhomogeneous TASEP
 
-**Hexagon 2612.06708** · Submitted December 23, 2026 by Christopher D. Long under CC BY 4.0. The [paper](paper/tasep.pdf) and [submitted source](paper/tasep.tex) are available here. The identifier records submission and does not imply moderator approval.
+Christopher D. Long, *A graded counting rule and exact Schubert multiplicities for the inhomogeneous TASEP on a ring*. Published by [Hexagon, 2612.06708v1](https://hexagonmath.org/2612.06708) on December 23, 2026 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+[Paper (PDF)](paper/tasep.pdf) · [LaTeX source](paper/tasep.tex) · [Audit and priority record](AUDIT.md)
 
 On a ring, adjacent particles with labels $i<j$ swap at rate $x_i+u_{n+1-j}$. After dividing the normalized stationary weight by all its jump-rate factors, how many times does a given pair of Schubert polynomials occur?
 
