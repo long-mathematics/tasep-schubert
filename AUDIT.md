@@ -10,9 +10,9 @@ The nine bibliography entries were checked against the primary sources or their 
 
 The five programs passed again before deposit. The combined paper built in two pdfLaTeX passes with shell escape disabled, ten pages, no unresolved citations or references. All nine external links and the rendered pages were checked. Source SHA-256 is `b867108e7305b5ca68d1f40d37f2708f3f5bcd13955dc514a821f2b44caee13a`.
 
-## Deposit
+## Deposit and publication
 
-Hexagon received **2612.06708** on December 23, 2026 at 19:32 UTC. The private pdfLaTeX preview compiled successfully. The deposit used Christopher D. Long, math.CO, MSC 05E05 and 60K35, CC BY 4.0, primarily AI-generated text and no parts checked and understood by a human. The sole file was `tasep.tex` from commit `f8ccd59ac4f8258df053109404870e68e75682a5`. The receipt reports SHA-256 `42a8fa1b220efa7cb09c9087602ae7256ad96d09ccd5e59c718d438fe91e2479` for the Hexagon package, distinct from the hash of the individual source file. Receipt and publication are separate events.
+Hexagon received **2612.06708** on December 23, 2026 at 19:32 UTC. The private pdfLaTeX preview compiled successfully. The deposit used Christopher D. Long, math.CO, MSC 05E05 and 60K35, CC BY 4.0, primarily AI-generated text and no parts checked and understood by a human. The sole file was `tasep.tex` from commit `f8ccd59ac4f8258df053109404870e68e75682a5`. The receipt reports SHA-256 `42a8fa1b220efa7cb09c9087602ae7256ad96d09ccd5e59c718d438fe91e2479` for the Hexagon package, distinct from the hash of the individual source file. Hexagon published [version 1](https://hexagonmath.org/2612.06708) on December 23, 2026.
 
 ## Proof checks
 
